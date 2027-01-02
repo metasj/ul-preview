@@ -1,0 +1,7 @@
+state,field,first_pass,corrected,reason
+OH,appeal,none,binding,"A cheap binding route exists, though a court runs it."
+NH,appeal,binding,none,A vacant post cannot decide appeals.
+OR,penalties,none,weak,The statute has a $200 penalty the first pass missed.
+NM,upheld,3,2,"The evidence on file is one lawsuit allowed to proceed, which does not support the top mark."
+AR,attorney_fees,discretionary,conditional,"The note says courts cannot award fees against state institutions, which must go through the Claims Commission."
+PA,requester,citizens_only,us_residents,"The limit is US residence, not state citizenship."
