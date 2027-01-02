@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UL library card</title>
+<link rel="icon" id="fav" href="data:,">
+<meta name="claude:search" content="A landing page and working toy for a library card, a simple part of joining the Universal Library. A desk asks five short questions and draws an engraved card. Ask for a book to borrow, suggest two new ones, collect twelve badges, stamp a short record, say what you can teach, choose what to hear about, and pack a scanning box with a packing list. Personal collections live in Pocket Library. Includes 38 books to read on the page, many with a choice of languages. Cream paper, navy ink, engraved style.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(()=>{let s=new URLSearchParams(location.search).get('sense');try{s=s||localStorage.getItem('ul.sense')}catch{}if(['large','plain'].includes(s))document.documentElement.dataset.sense=s})()</script>
+<style>
+:root{--ink:#10213a;--red:#a93621;--green:#14665e;--paper:#faf7ef;--field:#fffdf7;--sand:#e9e2d0;--hair:#10213a38;--soft:#455163;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);color-scheme:light;font:17px/1.48 Arial,Helvetica,sans-serif;overflow-x:clip}
+html[data-sense=large] body{font-size:21px}
+html[data-sense=plain] img[alt=""]{display:none}
+.wrap{width:calc(100% - clamp(32px,6vw,88px));max-width:1320px;margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.03em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,4.6vw,60px)}h2{font-size:clamp(30px,3.2vw,42px)}h3{font-size:24px}.big{font-size:clamp(30px,3.2vw,42px)}
+p{margin:.5em 0;max-width:68ch}a{color:inherit;text-underline-offset:4px}a:hover{color:var(--red)}
+img{max-width:100%}
+.soft{color:var(--soft);font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid #10213a70;background:transparent;border-radius:4px;padding:9px 13px;min-height:44px;max-width:100%}
+input,select,textarea{background:var(--field)}textarea{display:block;width:100%;resize:vertical}
+button{cursor:pointer}button:hover{border-color:var(--red);color:var(--red)}
+.solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}.solid:hover{background:var(--green);border-color:var(--green);color:#fff}
+.go{background:var(--green);color:#fff;border-color:var(--green)}.go:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.link{border:0;padding:9px 2px;text-decoration:underline;text-underline-offset:4px}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+button:disabled{opacity:.5;cursor:default}
+:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+[hidden]{display:none!important}
+.strip{font:15px/1.5 var(--serif);padding:9px 0;border-bottom:1px solid var(--hair)}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;padding:12px 0;border-bottom:1px solid}
+.brand{display:flex;align-items:center;gap:10px;font:bold 23px var(--serif);letter-spacing:-.03em;text-decoration:none}.brand svg{width:38px}
+nav{display:flex;flex-wrap:wrap;gap:0 20px}nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
+.intro{display:flex;align-items:center;gap:20px;padding:14px 0}
+.intro p{font:20px/1.38 var(--serif);margin:5px 0 0;max-width:84ch;text-wrap:pretty}
+
+/* desk */
+.desk{border-top:4px double;border-bottom:4px double;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(22px,3.4vw,56px);padding:20px 0 24px;align-items:center}
+.agent{display:flex;align-items:center;gap:12px;margin-bottom:12px}.agent img{width:58px;flex:none;mix-blend-mode:multiply}.agent p{margin:0}
+#ask h2{font-size:clamp(28px,2.9vw,38px);outline:0}
+.opts{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.opts input{flex:1 1 200px}
+#cardname{font-size:20px}
+.foot{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center}
+.pips{display:flex;gap:5px}.pips i{width:22px;height:5px;background:#10213a2b}.pips i.on{background:var(--red)}
+.card svg{display:block;width:100%;height:auto;max-width:620px;margin:auto;filter:drop-shadow(0 3px 7px #10213a30)}
+.card p{max-width:620px;margin:10px auto 0;text-align:center}
+.picks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid;border-bottom:1px solid;margin:14px 0}
+.picks>div{padding:12px 16px 12px 0;display:flex;flex-direction:column}.picks>div+div{border-left:1px solid var(--hair);padding:12px 0 12px 16px}
+.picks b{font:400 23px/1.15 var(--serif);letter-spacing:-.02em;overflow-wrap:anywhere}.picks p{margin:.3em 0}.picks .bar{margin-top:auto;padding-top:6px;gap:4px 14px}
+.picks .k{color:var(--red);font-size:15px;margin:0 0 4px}
+
+section{padding:clamp(34px,4.4vw,60px) 0 0}
+/* badges and the date slip */
+.two{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px clamp(24px,3.4vw,56px);align-items:start}
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 14px;list-style:none;margin:16px 0 8px;padding:0}
+.badges li{text-align:center;font-size:15px;line-height:1.32}.badges svg{width:min(104px,92%);height:auto;display:block;margin:0 auto 5px}
+.badges b{display:block;font:400 18px/1.15 var(--serif);margin-bottom:3px}.badges .off{color:var(--soft)}.badges a{text-decoration:none}.badges a:hover{text-decoration:underline}
+.slip{background:var(--field);border:1px solid var(--ink);padding:14px 16px 16px;box-shadow:0 3px 9px #10213a24}
+.slip h3{text-align:center;font-size:26px;padding-bottom:8px;border-bottom:3px double}
+.lines{list-style:none;margin:0;padding:0}
+.lines li{display:grid;grid-template-columns:112px minmax(0,1fr) 34px;gap:8px;align-items:center;border-bottom:1px solid #a9362155;min-height:40px;font-size:15px;overflow-wrap:anywhere}
+.lines time{font:bold 15px 'Courier New',monospace;text-transform:uppercase;border-right:1px solid #a9362155;padding:7px 4px 7px 0;height:100%;display:flex;align-items:center}
+.lines time span{display:inline-block}.lines button{border:0;padding:0;min-height:36px;color:var(--soft)}
+.lines .blank{min-height:34px}
+.mineadd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}
+.count{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:8px 0;padding:0;font-size:15px}
+
+/* teach and tell me */
+.pass{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:var(--sand);border:1px solid var(--hair);margin-top:16px}
+.pass>div{padding:18px clamp(14px,2vw,26px) 20px}.pass>div+div{border-left:4px double var(--ink)}
+.pass ul{list-style:none;margin:10px 0;padding:0}.pass li{border-top:1px solid var(--hair);padding:6px 0;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.pass li span{flex:1 1 130px;font:400 20px/1.2 var(--serif)}
+.tick{display:flex!important;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--hair)}
+input:is([type=checkbox],[type=radio]){min-height:0;width:20px;height:20px;flex:none;margin:0;accent-color:var(--green)}
+
+/* services and borrowing */
+.services{list-style:none;margin:16px 0 0;padding:0;border-top:4px double}
+.services li{display:grid;grid-template-columns:minmax(0,1fr) 190px 150px;gap:6px 24px;align-items:center;border-bottom:1px solid var(--hair);padding:12px 0}
+.services p{margin:.2em 0 0}.services button{justify-self:end;width:100%}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px clamp(24px,3.4vw,56px);align-items:start;margin-top:14px}
+.ask form{display:grid;gap:10px}label{display:block}label>input:not([type=checkbox],[type=radio]),label>select{display:block;width:100%;margin-top:4px}
+.asks{list-style:none;margin:0;padding:0;border-top:1px solid}.asks li{border-bottom:1px solid var(--hair);padding:10px 0;overflow-wrap:anywhere}.asks p{margin:.2em 0}.asks .bar{gap:0 16px}
+.rec{border:1px dashed var(--red);padding:12px 16px;margin:10px 0 0}.moodpick{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:10px}.moodpick select{display:inline-block!important;width:auto!important;margin:0!important}
+pre{background:var(--field);border:1px solid var(--hair);padding:14px;overflow:auto;max-height:330px;font:14px/1.45 'Courier New',monospace;margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* the box */
+.pack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(24px,3.4vw,56px);align-items:start;margin-top:12px}
+.pack svg{display:block;width:100%;height:auto}
+.cost{list-style:none;margin:4px 0 12px;padding:0}.cost li{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:10px;align-items:center;padding:4px 0}
+.cost i{display:block;height:20px;background:var(--ink)}.cost .yours i{background:var(--red)}.cost .full i{background:var(--green)}
+.inbox{columns:2;column-gap:24px;margin:8px 0;padding-left:26px;font-size:15px}.inbox li{break-inside:avoid;padding:2px 0}.inbox button{min-height:36px;padding:2px 6px;font-size:15px}
+
+/* free shelf */
+.free{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:0 28px;margin-top:12px}
+.free article{border-top:1px solid var(--hair);padding:12px 0;display:flex;flex-direction:column}
+.free h3{font-size:21px;overflow-wrap:anywhere}.free p{margin:.25em 0}.free .bar{margin-top:auto;padding-top:4px;gap:4px 16px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.chips button{padding:5px 11px;font-size:15px}
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:4px double;margin-top:16px}
+.who div{padding:14px 20px 14px 0}.who div+div{border-left:1px solid var(--hair);padding-left:20px}.who h3{font-size:22px}
+.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(22px,3vw,48px);margin-top:12px}
+.now ul{list-style:none;margin:6px 0 0;padding:0}.now li{border-top:1px solid var(--hair);padding:8px 0}
+
+/* language buttons and the reader */
+.langs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 2px}
+.langs a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 13px;border:1px solid #10213a70;border-radius:4px;text-decoration:none}.langs a:hover{border-color:var(--red)}
+.langs a span{font-size:15px;color:var(--soft)}.langs a[aria-current]{background:var(--ink);color:var(--paper);border-color:var(--ink)}.langs a[aria-current] span{color:#d9dde4}
+.picks .langs,.free .langs{margin-top:auto;padding-top:8px}
+#icon{width:clamp(74px,8vw,108px);flex:none}#icon svg{display:block;width:100%;height:auto}html[data-sense=plain] #icon{display:none}
+#reader{max-width:780px;margin:0 auto;padding:14px 0 0}#reader h1{font-size:clamp(32px,4vw,50px);outline:0;overflow-wrap:anywhere}
+.turn{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;border-top:4px double;border-bottom:1px solid;padding:10px 0;margin-top:14px}.turn button{min-width:48px;font:26px/1 var(--serif)}
+#text{font:20px/1.62 var(--serif);padding:8px 0 20px;overflow-wrap:anywhere}#text p{max-width:none;margin:0 0 .9em;text-wrap:pretty}#text h2{font-size:30px;margin:22px 0 16px}#text h3{margin:1.5em 0 .6em}#text .v{padding-left:1.6em;text-indent:-1.6em;margin-left:clamp(0px,3vw,28px);line-height:1.5}
+#text .v:has(+.w){margin-bottom:0}
+#text:is([lang=zh],[lang=ja]){line-height:1.95}
+html[data-sense=large] #text{font-size:25px}
+.ends{border-top:4px double;padding:16px 0}.ends .solid{max-width:100%;text-align:left}
+#namebad{color:var(--red);font-weight:bold;margin:0}
+
+footer{border-top:4px double;margin-top:60px;padding:16px 0 44px;display:flex;flex-wrap:wrap;gap:4px 26px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:4px;display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100% - 32px);z-index:9;border:1px solid #faf7ef;box-shadow:0 3px 14px #0005}
+#toast svg{width:46px;flex:none;background:var(--field);border-radius:50%}
+#toast button{border-color:#faf7ef8c;min-height:38px;padding:4px 12px}
+dialog{background:var(--paper);color:inherit;border:1px solid;width:min(660px,calc(100% - 24px));max-height:88dvh;padding:20px;overflow:auto}dialog::backdrop{background:#10213a99}dialog img{display:block;width:100%;margin:10px 0}
+@media(max-width:980px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){
+.desk,.pack{grid-template-columns:minmax(0,1fr);gap:20px}.desk{padding:16px 0 20px}
+.who{grid-template-columns:repeat(2,minmax(0,1fr))}.who div:nth-child(3){border-left:0;padding-left:0}.who div:nth-child(n+3){border-top:1px solid var(--hair)}
+.ask,.now,.sec{grid-template-columns:minmax(0,1fr)}.md h2{margin-bottom:10px}}
+@media(max-width:700px){
+#text h2{font-size:25px}#text{font-size:19px}
+.strip{font-size:14px}.intro{gap:12px;padding:12px 0;align-items:flex-start}.intro p{font-size:18px}#icon{width:66px}nav{gap:0 15px}nav a{font-size:15px;padding:6px 0}header{padding:8px 0 4px}.brand svg{width:32px}.more{display:none}
+.pass{grid-template-columns:minmax(0,1fr)}.pass>div+div{border-left:0;border-top:4px double var(--ink)}
+.services li{grid-template-columns:minmax(0,1fr) auto}.services li>div{grid-column:1/-1}.services button{width:auto}.who{grid-template-columns:minmax(0,1fr)}.who div,.who div+div{border-left:0;padding:12px 0}.who div+div{border-top:1px solid var(--hair)}
+.badges{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}.inbox{columns:1}
+.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--hair)}.stack td{display:block;border:0;padding:3px 0}.stack td:first-child{font-weight:bold}.stack td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--red)}}
+@media(max-width:480px){.picks{grid-template-columns:minmax(0,1fr)}.picks>div,.picks>div+div{border-left:0;padding:12px 0}.picks>div+div{border-top:1px solid var(--hair)}}
+@media(prefers-reduced-motion:no-preference){.card svg .new,.badges .new svg{animation:cut .9s ease-out both}@keyframes cut{from{opacity:0;transform:rotate(-24deg) scale(.86)}}html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="strip">Public preview · UL membership is not open yet. <span class="more">The card you make here is a working sketch, kept in this browser.</span></div>
+<header><a class="brand" href="../"><svg viewBox="0 0 48 45" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 14v23q12-2 22 5 10-7 22-5V14M7 10v22q8 0 17 7 9-7 17-7V10M12 7v20q7 2 12 9 5-7 12-9V7"/><path fill="#ae3923" stroke="none" d="M24 0Q25 12 34 13 25 14 24 26 23 14 14 13 23 12 24 0"/></svg>Universal Library</a>
+<nav aria-label="On this page"><a href="#borrow">Borrow</a><a href="#badges">Badges</a><a href="#pass">Teach</a><a href="#free">Books</a><a href="#box">Box</a></nav></header>
+<main>
+<div class="intro"><div id="icon"></div><div><h1>Library card</h1><p>A simple part of joining. One card for borrowing books and using the library’s other services. It also remembers the good parts: badges, new finds, what you could teach, and what you want to hear about.</p></div></div>
+
+<div class="desk" id="desk"><div id="ask"></div><div class="card"><div id="card"></div><p class="soft" id="cardnote"></p></div></div>
+
+<section id="services"><h2>What your card is for</h2><p>Pick what you would use. Change it whenever you like. Reading the free books never needs a card.</p><ul class="services" id="uselist"></ul></section>
+
+<section id="borrow"><h2>Borrow a book</h2><p>Name a book you want to read. UL cannot lend yet, so nothing is sent. You get two places to look, and a note to hand to your own library.</p>
+<div class="ask"><form id="askform"><label>Title<input id="asktitle" maxlength="200" autocomplete="off"></label><label>Author, if you know<input id="askauthor" maxlength="120" autocomplete="off"></label><div><button class="solid">Ask for it</button></div></form><ul class="asks" id="asks"></ul></div>
+<p class="soft">WorldCat shows which libraries near you have it. Open Library sometimes has a copy to read online. Both are separate sites, and they see the title when you open their links.</p></section>
+
+<section id="badges"><div class="two">
+<div><h2>Badges</h2><p>Twelve to find. One of each is enough: doing a thing fifty times earns no more than doing it once.</p><ul class="badges" id="badgelist"></ul><p class="soft">You award these to yourself, in this browser. Badges that someone else has checked will come from Agency training, and will look different.</p></div>
+<div class="slip" id="record"><h3>Your record</h3><p class="count" id="counts"></p><ol class="lines" id="lines"></ol><button class="link" id="alllines" hidden></button>
+<form class="mineadd" id="mineform"><input id="minetext" maxlength="140" aria-label="Something you did" placeholder="Add a line: helped at the book sale"><button>Stamp it</button></form><p class="soft" style="margin-bottom:0">Yours alone. Cross out any line you like.</p></div>
+</div></section>
+
+<section id="pass"><h2>Pass it on</h2><p>Everyone who uses a library knows something. Say what you could show another reader, and what you would like us to tell you.</p>
+<div class="pass"><div><h3>I could show someone</h3><ul id="teachlist"></ul><div class="chips" id="teachmore" role="group" aria-label="Add a subject"></div><form class="bar" id="teachform"><input id="teachtext" maxlength="60" aria-label="Another subject" placeholder="Something else" style="flex:1 1 150px"><button>Add</button></form></div>
+<div><h3>Tell me when</h3><div id="hearlist"></div><label style="margin-top:12px">How often<select id="often"><option value="visit">Only when I visit</option><option value="week">Once a week, together</option><option value="now">As it happens</option></select></label></div></div>
+<p class="soft">Nobody can see these yet, and UL cannot send messages yet. They wait on your card. One feed works today: <a href="../chives.atom">new research from Chives</a>, in any feed reader.</p></section>
+
+<section id="free"><h2>Something new to read</h2>
+<p><span id="nbooks"></span> No card needed. Contributed by the volunteers of Project Gutenberg and Wikisource.</p>
+<div class="chips" id="lang" role="group" aria-label="Language"></div><div class="chips" id="moods" role="group" aria-label="Mood"></div>
+<p class="soft" id="freen" role="status"></p>
+<div class="free" id="freelist"></div><button id="morefree" style="margin:6px 0 10px">Show all of them</button>
+<p>Want something that isn’t here? <a href="#borrow">Ask for it</a>.</p><p class="soft">Years are for the first publication of each work.</p></section>
+
+<section id="box"><h2>Send a box to be scanned</h2><p>UL has offers to scan books for free when they come by the box or the pallet. Posting and unpacking them is what costs. So fill a box, and send a list that lets it be opened once and checked in minutes.</p>
+<div class="pack"><div><form id="boxform"><label for="boxtitles">Books for the box, one on each line: title, then author and year after upright bars if you know them.</label><textarea id="boxtitles" rows="3" placeholder="The Good Earth | Pearl S. Buck | 1931" style="margin:5px 0 10px"></textarea><div class="bar"><button class="solid">Put them in the box</button><button type="button" id="boxfile">Use a Pocket Library file</button></div></form><div id="boxpic"></div></div><div id="boxside"></div></div></section>
+
+<section id="own"><h2>Your own books</h2><p>Keeping track of your own collection is a different pleasure, and it has its own tool. <a href="../pocket.html">Pocket Library</a> is for anyone, card or no card. If you ever want other readers to see or borrow from your shelf, you could turn that on here, book by book. That part is still to be built.</p><div id="oldshelf"></div></section>
+
+<section id="who"><h2>Who it’s for</h2><div class="who">
+<div><h3>You want to borrow</h3><p>Ask once. Keep track of what you asked for, what came, and what went back.</p></div>
+<div><h3>You like to be surprised</h3><p>Ask the desk for two books: one in your mood, and one well outside it.</p></div>
+<div><h3>You know how to do something</h3><p>Mend a spine, read old handwriting, sing in Tagalog. Say so, and let a learner find you.</p></div>
+<div><h3>You have a box of books</h3><p>Pack it well and it can be scanned for everyone.</p></div></div>
+<p>To borrow printed books near home today, you need a card from your local public library. This one sits happily beside it.</p></section>
+
+<section id="status"><h2>What works, and what doesn’t yet</h2><div class="now"><div><h3>Works today, in this browser</h3><ul>
+<li>A five-question interview and a card you can save as a picture</li><li>Reading on this page, in the original or in translation, with your place kept</li><li>A list of books you asked for, have and returned, with places to look and a note for your library</li><li>Two book suggestions at a time, one from outside your mood</li><li>Twelve badges, an icon that fills in as you earn them, and a stamped record you can edit</li><li>What you could teach, what you want to hear about, and an introduction to copy and send yourself</li><li>A scanning box with running weight, postage and a packing list to save</li><li>Backup, restore and delete</li></ul></div>
+<div><h3>Only planned</h3><ul><li>Real membership, and a card that follows you to another device</li><li>Borrowing through UL. No request leaves this page</li><li>Messages, and matching learners with people who can teach</li><li>An address to send boxes to. Please don’t post anything yet</li><li>Sharing or lending from your own shelf</li><li>Badges that someone else has checked</li><li>An AI at the desk. Today’s questions follow a fixed script</li></ul></div></div></section>
+
+</main>
+<div id="reader" hidden></div>
+<footer><a href="../">Universal Library [UL]</a><a href="../pocket.html">Pocket Library</a><a href="../chives.html">Chives</a><a href="../index.html#ask">Ask Seshat</a><a href="../index.html#dream">Suggest an idea</a></footer>
+</div>
+<input type="file" id="file" accept=".csv,.json,text/csv,application/json" hidden aria-label="A backup or a CSV file">
+<div id="toast" role="status" hidden></div>
+<dialog id="dlg"></dialog>
+<script>
+{
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KEY='ul.card.v1', SESHAT='data:image/webp;base64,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';
+const LANG={en:'English',es:'Español',fr:'Français',de:'Deutsch',pt:'Português',it:'Italiano',zh:'中文',ja:'日本語',fi:'Suomi',tl:'Tagalog',bn:'বাংলা',nl:'Nederlands',hu:'Magyar',sv:'Svenska',el:'Ελληνικά',ca:'Català',la:'Latina',eo:'Esperanto'};
+const TONGUE={en:'English',es:'Spanish',fr:'French',de:'German',pt:'Portuguese',it:'Italian',zh:'Chinese',ja:'Japanese',fi:'Finnish',tl:'Tagalog',bn:'Bengali',nl:'Dutch',hu:'Hungarian',sv:'Swedish',el:'Greek',ca:'Catalan',la:'Latin',eo:'Esperanto'};
+const MOOD={fright:'A good fright',funny:'Something funny',adventure:'An adventure',lives:'A true life',ideas:'Ideas',poems:'Poems',long:'A long, slow novel'};
+const TEACH=['Cooking','A language','Music','Old handwriting','Local history','Mending books','Growing food','A craft','Science','Computers','Reading aloud'];
+const HEAR={free:'There are new free books in my languages',want:'A book I asked for turns up',learn:'Someone wants to learn what I know',line:'Someone leaves a note in a book I love',box:'A scanning box near me needs books',chives:'There is new research in Chives',events:'There is a reading or a workshop'};
+const HEARS={free:'new free books',want:'books I asked for',learn:'learners',line:'readers’ notes',box:'scanning boxes',chives:'new research',events:'readings'};
+// editions to read here. language: title, translator, chapters, where the story starts, share of the work it holds, note, contributed by
+const ED={84:{"en":["Frankenstein","",29],"fr":["Frankenstein, ou le Prométhée moderne","translated by Jules Saladin",27]},
+10007:{"en":["Carmilla","",17,1]},
+308:{"en":["Three Men in a Boat","",20,1],"fr":["Trois hommes dans un bateau","translated by Théo Varlet",19],"fi":["Kolme miestä veneessä","translated by Uno Brummer",20,1],"ca":["Tres homes dins d’una barca","translated by Jacint Maria Mustieles",21,1]},
+11:{"en":["Alice’s Adventures in Wonderland","",12],"fr":["Aventures d’Alice au pays des merveilles","translated by Henri Bué",14,1],"de":["Alice’s Abenteuer im Wunderland","translated by Antonie Zimmermann",13,1],"it":["Le avventure d’Alice nel paese delle meraviglie","translated by T. Pietrocòla-Rossetti",13,1],"fi":["Liisan seikkailut ihmemaassa","translated by Anni Swan",11],"eo":["La Aventuroj de Alicio en Mirlando","translated by Elfric Leofwin Kearney",13,1]},
+120:{"en":["Treasure Island","",35,1],"es":["La isla del tesoro","translated by Manuel Caballero",35,1],"fr":["L’île au trésor","translated by Paschal Grousset",35,1],"de":["Die Schatzinsel","",35,1],"fi":["Aarresaari","translated by O. E. Lampén",35,1],"la":["Insula thesauraria","translated by Arcadius Avellanus",39,1]},
+35:{"en":["The Time Machine","",17],"fi":["Aikakone","translated by Lyyli Vihervaara",18,1],"hu":["Az időgép","translated by Lajos Mikes",17]},
+15399:{"en":["The Interesting Narrative of the Life of Olaudah Equiano","",14,1]},
+23:{"en":["Narrative of the Life of Frederick Douglass","",18,4]},
+11030:{"en":["Incidents in the Life of a Slave Girl","",42,1]},
+408:{"en":["The Souls of Black Folk","",16,1]},
+205:{"en":["Walden","",25]},
+7164:{"bn":["গীতাঞ্জলি","",12,0,0,"other","Wikisource"],"en":["Gitanjali","translated by the poet himself",15,3],"de":["Gitanjali (Sangesopfer)","translated by Marie Luise Gothein",13,1],"fi":["Uhrilauluja","translated by Eino Leino",15,3],"el":["Λυρικά αφιερώματα (Γιταντζάλι)","translated by K. Trikoglides",15,1]},
+12242:{"en":["Poems","",7,1]},
+145:{"en":["Middlemarch","",89,1]},
+2000:{"es":["Don Quijote","",133,3],"en":["Don Quixote","translated by John Ormsby",135,7],"fr":["L’ingénieux hidalgo Don Quichotte de la Manche","translated by Louis Viardot",135,1],"fi":["Mielevä hidalgo Don Quijote Manchalainen","translated by J. A. Hollo",134,2],"hu":["Don Quijote de la Mancha","translated by Vilmos Győry",67,1,0,"short"],"nl":["Don Quichot van La Mancha","",25,0,0,"short"]},
+13507:{"es":["Cuentos de amor de locura y de muerte","",18]},
+50341:{"es":["Cantos de vida y esperanza","",14,7]},
+32315:{"es":["Historia de la vida del Buscón","",23],"en":["Pablo de Segovia, the Spanish Sharper","",28,5]},
+4650:{"fr":["Candide","",27,1],"en":["Candide","",29,2],"es":["Cándido, o el optimismo","",26,1],"fi":["Candide","translated by L. Onerva",30,2]},
+5097:{"fr":["Vingt mille lieues sous les mers","",49,1],"en":["Twenty Thousand Leagues under the Sea","",46,0,0,"short"],"fi":["Sukelluslaivalla maapallon ympäri","translated by O. A. Joutsen",42,1,0,"short"],"nl":["20.000 mijlen onder zee","",48]},
+6099:{"fr":["Les Fleurs du mal","",27,1],"en":["The Flowers of Evil","translated by Cyril Scott",9,0,0,"some"]},
+22367:{"de":["Die Verwandlung","",4,1]},
+17161:{"de":["Max und Moritz","",4,1],"en":["Max and Maurice","translated by Charles T. Brooks",3]},
+3498:{"de":["Buch der Lieder","",11,1]},
+54829:{"pt":["Memórias póstumas de Brás Cubas","",62,1],"fr":["Mémoires posthumes de Braz Cubas","translated by Adrien Delpech",65,1]},
+55752:{"pt":["Dom Casmurro","",64]},
+3333:{"pt":["Os Lusíadas","",11],"en":["The Lusiad","translated by William Julius Mickle",35,8],"es":["Los Lusíadas","translated by Luis Gómez de Tapia",12,1]},
+52484:{"it":["Le avventure di Pinocchio","",32,1],"en":["The Adventures of Pinocchio","translated by Carol Della Chiesa",28],"fi":["Pinocchion seikkailut","translated by Maija Halonen",31]},
+1012:{"it":["La Divina Commedia","",100],"en":["The Divine Comedy","translated by Henry Wadsworth Longfellow",103,1],"de":["Die Göttliche Komödie","",100],"es":["La Divina Comedia","translated by Manuel Aranda y Sanjuán",102,2],"fi":["Jumalainen näytelmä","translated by Eino Leino",106,1],"fr":["L’Enfer","translated by Antoine de Rivarol",40,3,0.334],"nl":["Dante’s Hel en Louteringsberg","translated by H. J. Boeken",91,4,0.667]},
+55236:{"it":["Canti","",25,1],"en":["The Poems of Giacomo Leopardi","translated by Frederick Townsend",28,3]},
+51828:{"zh":["聊齋志異","",13],"en":["Strange Stories from a Chinese Studio","translated by Herbert A. Giles",130,4,0,"some"]},
+23962:{"zh":["西遊記","",100]},
+25297:{"zh":["狂人日記","",1],"en":["The Diary of a Madman","translated by Wang Chi-chen",5,0,0,"","Wikisource"]},
+1982:{"ja":["羅生門","",1],"en":["Rashomon","translated by Takashi Kojima",1,0,0,"","Wikisource"]},
+7000:{"fi":["Kalevala","",51,1],"en":["Kalevala","translated by John Martin Crawford",55,3],"sv":["Kalevala","translated by M. A. Castrén",34,2,0,"first"]},
+11940:{"fi":["Seitsemän veljestä","",19],"en":["Seven Brothers","translated by Alex Matson",21,2]},
+15845:{"tl":["Florante at Laura","",8,2],"es":["Florante","translated by Epifanio de los Santos",10]},
+20228:{"es":["Noli me tángere","",69,4],"en":["The Social Cancer","translated by Charles Derbyshire",72,6],"tl":["Noli me tangere","translated by Pascual Poblete",68,1],"fr":["Au pays des moines","translated by Henri Lucas and Ramón Sempau",68,3],"nl":["Noli me tangere","translated by A. A. Fokker",65]}};
+// number, title, author, first publication, language, moods, one line
+const FREE=[
+[84,'Frankenstein','Mary Shelley',1818,'en','fright ideas','A student makes a living creature, then runs from it.'],
+[10007,'Carmilla','Joseph Sheridan Le Fanu',1872,'en','fright','A charming house guest who never comes down before noon.'],
+[308,'Three Men in a Boat','Jerome K. Jerome',1889,'en','funny','Three friends and a dog row up the Thames, badly.'],
+[11,'Alice’s Adventures in Wonderland','Lewis Carroll',1865,'en','funny adventure','A girl follows a rabbit and argues with everyone she meets.'],
+[120,'Treasure Island','Robert Louis Stevenson',1883,'en','adventure','A map, a ship and a cook you should not trust.'],
+[35,'The Time Machine','H. G. Wells',1895,'en','adventure ideas','A traveler goes far forward and brings back two flowers.'],
+[15399,'The Interesting Narrative of the Life of Olaudah Equiano','Olaudah Equiano',1789,'en','lives','He bought his own freedom and told the story himself.'],
+[23,'Narrative of the Life of Frederick Douglass','Frederick Douglass',1845,'en','lives','How he learned to read, and how he got free.'],
+[11030,'Incidents in the Life of a Slave Girl','Harriet Jacobs',1861,'en','lives','Nearly seven years in hiding, told in her own words.'],
+[408,'The Souls of Black Folk','W. E. B. Du Bois',1903,'en','ideas lives','Essays on the color line, each opened by a bar of song.'],
+[205,'Walden','Henry David Thoreau',1854,'en','ideas','Two years beside a pond, with accounts.'],
+[7164,'গীতাঞ্জলি','Rabindranath Tagore',1910,'bn','poems','Song offerings. The poet made the English version himself.'],
+[12242,'Poems','Emily Dickinson',1890,'en','poems','Short poems that stop exactly where they should.'],
+[145,'Middlemarch','George Eliot',1871,'en','long','A whole town, and the marriages in it.'],
+[2000,'Don Quijote','Miguel de Cervantes',1605,'es','funny long adventure','He read too many romances and rode out to live one.'],
+[13507,'Cuentos de amor de locura y de muerte','Horacio Quiroga',1917,'es','fright','Love, madness and death, as the title promises.'],
+[50341,'Cantos de vida y esperanza','Rubén Darío',1905,'es','poems','Swans, youth, and a poet looking back.'],
+[32315,'Historia de la vida del Buscón','Francisco de Quevedo',1626,'es','funny','A rogue explains how he tried to rise, and didn’t.'],
+[4650,'Candide','Voltaire',1759,'fr','funny ideas','Everything goes wrong in the best of all possible worlds.'],
+[5097,'Vingt mille lieues sous les mers','Jules Verne',1869,'fr','adventure','The sea monster turns out to have a library on board.'],
+[6099,'Les Fleurs du mal','Charles Baudelaire',1857,'fr','poems','Paris, boredom and beauty. Taken to court the year it appeared.'],
+[22367,'Die Verwandlung','Franz Kafka',1915,'de','fright ideas','Gregor Samsa wakes up changed. His family adjusts.'],
+[17161,'Max und Moritz','Wilhelm Busch',1865,'de','funny','Seven pranks in rhyme. It ends badly for the boys.'],
+[3498,'Buch der Lieder','Heinrich Heine',1827,'de','poems','Love songs with a sting in the last line.'],
+[54829,'Memórias póstumas de Brás Cubas','Machado de Assis',1881,'pt','funny ideas','A dead man writes his memoirs and is in no hurry.'],
+[55752,'Dom Casmurro','Machado de Assis',1899,'pt','long','A husband builds a case. You decide if it holds.'],
+[3333,'Os Lusíadas','Luís de Camões',1572,'pt','poems adventure','Vasco da Gama’s voyage to India, told as an epic.'],
+[52484,'Le avventure di Pinocchio','Carlo Collodi',1883,'it','funny adventure','A puppet lies, runs away and slowly learns better.'],
+[1012,'La Divina Commedia','Dante Alighieri',1321,'it','poems long','Down through hell and up to the stars, in threes.'],
+[55236,'Canti','Giacomo Leopardi',1831,'it','poems','A hedge, the moon and the infinite.'],
+[51828,'聊齋志異','蒲松齡 Pu Songling',1766,'zh','fright','Fox spirits, ghosts and scholars who stay up late.'],
+[23962,'西遊記','吳承恩 Wu Cheng’en',1592,'zh','adventure funny','A monk goes west for scriptures with a very rude monkey.'],
+[25297,'狂人日記','魯迅 Lu Xun',1918,'zh','ideas fright','A man becomes sure that his neighbors eat people.'],
+[1982,'羅生門','芥川龍之介 Akutagawa Ryūnosuke',1915,'ja','fright','A servant shelters from the rain among the dead.'],
+[7000,'Kalevala','Elias Lönnrot, compiler',1835,'fi','poems','The world begins with broken eggs and goes on singing.'],
+[11940,'Seitsemän veljestä','Aleksis Kivi',1870,'fi','funny long','Seven brothers would rather run to the woods than learn to read.'],
+[15845,'Florante at Laura','Francisco Balagtas',1838,'tl','poems','A prisoner tied to a tree, and the stranger who hears him.'],
+[20228,'Noli me tángere','José Rizal',1887,'es','long ideas','A young man comes home with plans for a school.']
+].map(([n,title,author,year,lang,m,line])=>({n,title,author,year,lang,m:m.split(' '),line,ed:ED[n]}));
+// what the title means, for books that have no English version here yet
+const MEANS={13507:'Tales of Love, Madness and Death',50341:'Songs of Life and Hope',22367:'The Metamorphosis',3498:'Book of Songs',54829:'The Posthumous Memoirs of Brás Cubas',23962:'Journey to the West',15845:'Florante and Laura'};
+const USE={ // what it is, one line, on the card, where, what works now
+borrow:['Borrow books','Ask for a title, and keep track until it goes back.','borrow','#borrow','Your list works'],
+read:['Read free books','Open now, in your own languages.','read free books','#free','Works now'],
+learn:['Learn from other readers, or teach them','Small things count: a recipe, a stitch, an alphabet.','learn and teach','#pass','Your offers are kept'],
+scan:['Send books to be scanned','Free, by the box.','send books to scan','#box','Packing list works'],
+share:['Share from my own shelf','Let others see or borrow the books you choose. Off unless you turn it on.','share my shelf','#own','Planned']};
+const Q={
+name:{q:'What name should go on your card?',why:'A nickname is fine.'},
+langs:{q:'Which languages do you read for pleasure?',why:'Pick as many as you like.',many:1,o:[...Object.entries(LANG),['other','Another language']]},
+use:{q:'What would you like to use the library for?',why:'Pick any. This opens nothing and closes nothing. It tells us what to build first.',many:1,o:Object.entries(USE).map(([k,v])=>[k,v[0]])},
+teach:{q:'What could you show someone else?',why:'Small things count. You are not signing up for anything.',many:1,own:1,o:TEACH.map(t=>[t,t])},
+hear:{q:'What would you like us to tell you about?',why:'Pick only what would make you smile. Messages are not switched on yet.',many:1,o:Object.entries(HEAR)}};
+const ORDER=Object.keys(Q);
+
+/* ---------- badges ---------- */
+const BADGE={ // name, how to earn it, where to go, ink, drawing
+first:['First page','Read one book and stamp the date','#free','ink','<path d="M0-12C-6-17-15-17-20-15V12C-15 10-6 10 0 15 6 10 15 10 20 12V-15C15-17 6-17 0-12V15M-15-8Q-9-9-5-6M-15-2Q-9-3-5 0M15-8Q9-9 5-6M15-2Q9-3 5 0"/>'],
+off:['Off the map','Read a book from well outside your mood','#desk','red','<circle r="18"/><path d="M8-10L3 3-8 10-3-3ZM0-18V-14M0 18V14M-18 0H-14M18 0H14"/>'],
+two:['Two tongues','Read in two languages','#free','green','<path d="M-20-14H5V3H-8L-14 9V3H-20ZM-3 7V11H8L14 17V11H20V-5H9M-15-8H0M-15-3H-4"/>'],
+long:['The long climb','Finish a long, slow novel','#free','ink','<path d="M-20 14L-6-13 2 2 7-5 20 14ZM-11-3L-6 0-1-4M-1 14L2 7 5 14"/>'],
+ear:['Keen ear','Choose something to hear about','#pass','red','<path d="M-14 10C-9 6-11-2-8-8-6-15 6-15 8-8 11-2 9 6 14 10ZM-4 13A4 4 0 0 0 4 13M0-13V-18M-18-6Q-20-12-15-16M18-6Q20-12 15-16"/>'],
+teach:['Ready to teach','Name one thing you could show someone','#pass','green','<path d="M-9-10H9L13 11H-13ZM-15 11H15V17H-15ZM-6-10Q0-22 6-10M0 7C-6 2 0-1 0-6 5-1 5 3 0 7"/>'],
+ask:['On request','Ask for a book to borrow','#borrow','ink','<path d="M-20 14H20M-15 14V-13H-8V14M-8 14V-8H-1V14M3 14L9-14 16-12 11 14M-15-7H-8M-8-3H-1"/>'],
+hello:['First hello','Copy an introduction and send it to someone','#desk','red','<path d="M-20 13H20M-12 13A12 12 0 0 1 12 13M0-5V-16M-11-1L-18-9M11-1L18-9M-16 7L-21 5M16 7L21 5"/>'],
+hand:['In your own hand','Add a line to your record yourself','#record','green','<path d="M-17 17L-4 2C-6-10 6-18 18-18 18-6 10 6-4 2M-4 2L11-11M0-5L1-12M5-3L12-5"/>'],
+seek:['The long search','Ask us to keep looking for a book','#borrow','ink','<path d="M0-19Q2-3 18 0 2 3 0 19-2 3-18 0-2-3 0-19ZM11-15L13-11M-13 11L-11 15M15 11L11 13M-15-11L-11-13"/>'],
+box:['Box packer','Fill one scanning box','#box','red','<path d="M-18-7L0-15 18-7V10L0 18-18 10ZM-18-7L0 1 18-7M0 1V18M-9-11L9-3V3"/>'],
+back:['Back again','Visit on three different days','','green','<circle r="8"/><path d="M0-13V-19M0 13V19M-13 0H-19M13 0H19M-9-9L-14-14M9-9L14-14M-9 9L-14 14M9 9L14 14"/>']};
+const INK={ink:'#10213a',red:'#a93621',green:'#14665e'};
+function medal(k,on){const [,, ,c,art]=BADGE[k],col=on?INK[c]:'#7d8590',n=Object.keys(BADGE).indexOf(k),p=11+n%7;let r='';
+ if(on)for(let f=0;f<4;f++){let d='';for(let s=0;s<=160;s++){const t=s/160*Math.PI*2,q=41+4.6*Math.sin(p*t+f*Math.PI/2);d+=(s?'L':'M')+(q*Math.cos(t)).toFixed(1)+' '+(q*Math.sin(t)).toFixed(1)}r+=`<path d="${d}Z" stroke-width=".8"/>`}
+ return`<g fill="none" stroke="${col}" stroke-linejoin="round" stroke-linecap="round">${on?`<circle r="47.5" fill="#fffdf7" stroke-width="1.2"/>${r}<circle r="34" fill="#fffdf7" stroke-width="1.2"/><circle r="31.5" stroke-width=".7"/>`:'<circle r="46" stroke-dasharray="2 4"/><circle r="34" stroke-width=".7"/>'}<g stroke-width="${on?1.9:1.3}" ${on?'':'opacity=".75"'}>${art}</g></g>`}
+const medalSVG=(k,on)=>`<svg viewBox="-50 -50 100 100" aria-hidden="true">${medal(k,on)}</svg>`;
+
+/* ---------- state ---------- */
+const A32='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return [...a].map(x=>A32[x%32]).join('')};
+const newNo=()=>{const c=rnd(12);return c.slice(0,4)+' '+c.slice(4,8)+' '+c.slice(8)};
+const pad=n=>String(n).padStart(2,'0'),day=(d=new Date)=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,ago=n=>{const d=new Date;d.setDate(d.getDate()-n);return day(d)};
+const date=s=>{const[y,m,d]=String(s).slice(0,10).split('-').map(Number);return new Date(y,m-1,d||1)};
+const when=s=>date(s).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),stampD=s=>{const d=date(s);return`${d.getDate()} ${d.toLocaleDateString('en-GB',{month:'short'}).slice(0,3)} ${d.getFullYear()}`};
+const fresh=()=>({v:3,no:newNo(),step:0,ans:{teach:[],hear:[],use:[],often:'visit'},mood:'any',issued:'',tonight:0,wild:0,passed:[],wilds:[],reads:{},asks:[],log:[],badges:{},place:{},tongues:[],visits:[],box:{no:'BX-'+rnd(5),back:false,items:[]},shelf:[],draft:{}});
+// people may hold a card from an earlier version of this page, with a shelf on it: keep the card, and hold their books until they save them
+const named=d=>{if(d&&!String(d.ans.name||'').trim()&&d.step>0){d.resume=d.step;d.step=0;d.ans.name=''}return d};
+function bring(d){return named(bring0(d))}
+function bring0(d){if(!d||!d.ans)return null;const f=fresh();if(d.v===3)return{...f,...d,ans:{...f.ans,...d.ans},box:{...f.box,...d.box}};if(!Array.isArray(d.books))return null;
+ const own=d.books.filter(b=>!b.sample),reads={};own.forEach(b=>{if(b.n&&b.last)reads[b.n]=b.last});
+ return{...f,no:d.no||f.no,step:d.issued?5:0,issued:d.issued?String(d.issued).slice(0,10):'',ans:{...f.ans,name:d.ans.name||'',langs:d.ans.langs||[],...(d.v===2?{teach:d.ans.teach,hear:d.ans.hear}:{})},mood:MOOD[d.ans.mood]?d.ans.mood:'any',reads,
+ shelf:own.map(b=>({t:b.title,a:b.author||'',y:b.year||'',s:b.shelf||'',k:b.kept||'',o:b.note||''})),log:d.log||(d.slips||[]).map(s=>({id:rnd(6),at:day(new Date(s.at)),k:'old',text:`${s.act} ${s.title}`})),badges:Object.fromEntries(Object.entries(d.badges||{}).filter(([k])=>BADGE[k]))}}
+let S,mem=false,undo=null,fresher='';
+const ui={lang:'',mood:'',every:false,tear:false,lines:false,gained:[],more:{},books:{},at:null,y:0};
+try{S=bring(JSON.parse(localStorage.getItem(KEY)||'null'))}catch{mem=true}
+S=S||fresh();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+if(mem)hot?.ready?.(d=>{const b=bring(d);if(b){S=b;all()}});
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));mem=false}catch{mem=true}};
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^(the|a|an|le|la|les|el|o|os|die|der|das)\s+/,'').replace(/[^\p{L}\p{N}]+/gu,'');
+const list=(a,w='and')=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+` ${w} `+a[a.length-1];
+const note=(k,text,at=day())=>S.log.unshift({id:rnd(6),at,k,text});
+function earn(k){if(S.badges[k])return;S.badges[k]=day();note('badge','Badge: '+BADGE[k][0]);ui.gained.push(k)}
+function say(m,can){const g=ui.gained;if(g.length){fresher=g[g.length-1];toast(`${m} New ${g.length>1?'badges':'badge'}: ${list(g.map(k=>BADGE[k][0]))}.`,can,fresher);ui.gained=[]}else toast(m,can)}
+
+/* ---------- card ---------- */
+function rosette(no,rings,isNew){let h=2166136261;for(const c of no)h=Math.imul(h^c.charCodeAt(0),16777619);
+ const r=()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296};
+ const C=['#10213a','#a93621','#14665e','#10213a','#a93621'];let out='';
+ for(let i=0;i<5;i++){const k=5+Math.floor(r()*13),R=82-i*15.5,a=5+r()*9,k2=k*(2+Math.floor(r()*2)),a2=r()*4,n=7;let g='';
+  for(let p=0;p<n;p++){const f=p/n*Math.PI*2;let d='';for(let s=0;s<=240;s++){const t=s/240*Math.PI*2,q=R+a*Math.sin(k*t+f)+a2*Math.sin(k2*t-f);d+=(s?'L':'M')+(q*Math.cos(t)).toFixed(1)+' '+(q*Math.sin(t)).toFixed(1)}g+=`<path d="${d}Z"/>`}
+  if(i<rings)out+=`<g ${isNew&&i===rings-1?'class="new"':''} stroke="${C[i]}" stroke-width=".55" fill="none">${g}</g>`}
+ return out||'<circle r="84" fill="none" stroke="#10213a" stroke-width=".6" stroke-dasharray="2 5"/>'}
+const fit=(s,n,z)=>{s=String(s);if(s.length>n*1.85)s=s.slice(0,Math.floor(n*1.85)-1).trim()+'…';return`font-size="${s.length>n?Math.max(15,Math.floor(z*n/s.length)):z}">${esc(s)}`};
+function cardSVG(isNew){const a=S.ans,n=S.issued?5:Math.min(5,S.step),won=Object.keys(S.badges),show=won.slice(-5);
+ const line=(y,l,v)=>`<text x="34" y="${y}" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#a93621">${l}</text><text x="34" y="${y+24}" font-family="Georgia,'Times New Roman',serif" ${fit(v||'',25,22)}</text><path d="M34 ${y+31}H374" stroke="#10213a" stroke-width=".7"/>`;
+ const slots=[0,1,2,3,4].map(i=>`<g transform="translate(${411+i*46} 322) scale(.42)">${show[i]?medal(show[i],1):'<circle r="46" fill="none" stroke="#10213a" stroke-dasharray="4 7" opacity=".6"/>'}</g>`).join('');
+ return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 404" role="img" aria-label="Preview library card${a.name?' for '+esc(a.name):''}, ${won.length} of 12 badges" fill="#10213a"><rect x="1" y="1" width="638" height="402" rx="16" fill="#fffdf7" stroke="#10213a" stroke-width="1.6"/><rect x="12" y="12" width="616" height="380" rx="9" fill="none" stroke="#10213a" stroke-width="3"/><rect x="17" y="17" width="606" height="370" rx="6" fill="none" stroke="#10213a" stroke-width=".7"/>
+<g transform="translate(33 32) scale(.92)" fill="none" stroke="#10213a" stroke-width="2"><path d="M2 14v23q12-2 22 5 10-7 22-5V14M7 10v22q8 0 17 7 9-7 17-7V10M12 7v20q7 2 12 9 5-7 12-9V7"/><path fill="#ae3923" stroke="none" d="M24 0Q25 12 34 13 25 14 24 26 23 14 14 13 23 12 24 0"/></g>
+<text x="88" y="53" font-family="Georgia,'Times New Roman',serif" font-size="25" font-weight="bold" letter-spacing="-.7">Universal Library</text><text x="88" y="73" font-family="Arial,Helvetica,sans-serif" font-size="14">Library card. Preview.</text>
+${line(100,'Reader',a.name||'')}${line(146,'Reads in',(a.langs||[]).map(l=>LANG[l]||'another language').join(', '))}${line(192,'Here to',(a.use||[]).map(k=>USE[k][2]).join(', '))}${line(238,'Could show you',(a.teach||[]).map(t=>t.t).join(', '))}${line(284,'Wants to hear about',(a.hear||[]).map(k=>HEARS[k]).join(', '))}
+<g transform="translate(503 172)">${rosette(S.no,n,isNew)}</g>${slots}
+<text x="34" y="352" font-family="'Courier New',monospace" font-weight="bold" font-size="23">${S.issued?esc(S.no):'···· ···· ····'}</text><text x="34" y="372" font-family="Arial,Helvetica,sans-serif" font-size="13">${S.issued?'Reader since '+esc(when(S.issued)):'Number drawn at the last question'}</text><text x="607" y="372" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="13">${won.length?`${won.length} of 12 badges`:'Room for badges'}</text></svg>`}
+function card(isNew){$('#card').innerHTML=cardSVG(isNew);$('#cardnote').textContent=S.issued?'The pattern is drawn from your card number, so no two should match. No account has been made.':'Each answer engraves another ring.'}
+
+/* ---------- desk ---------- */
+const any=p=>p[crypto.getRandomValues(new Uint8Array(1))[0]%p.length];
+function pick(){const a=S.ans,L=(a.langs||[]).filter(l=>LANG[l]),inL=f=>!L.length||L.some(l=>f.ed[l]),inM=f=>S.mood==='any'||f.m.includes(S.mood);
+ const turn=(pool,key,seen)=>{let p=pool.filter(f=>!S[seen].includes(f.n));if(!p.length){const last=S[key];S[seen]=[];p=pool.filter(f=>f.n!==last||pool.length===1)}const f=any(p);S[key]=f.n;S[seen].push(f.n)};
+ const like=FREE.filter(f=>inL(f)&&inM(f));S.miss=!like.length;turn(like.length?like:FREE.filter(inL),'tonight','passed');
+ const t=FREE.find(f=>f.n===S.tonight),far=FREE.filter(f=>f.n!==t.n&&!f.m.some(m=>t.m.includes(m))&&!f.m.includes(S.mood)),near=far.filter(inL);turn(near.length>2?near:far,'wild','wilds')}
+function answer(k,v){S.ans[k]=v;S.step++;if(k==='name'&&S.resume){S.step=S.resume;delete S.resume;keep();all();focusQ();return toast('Thank you. Everything else is as you left it.')}if(S.step>=ORDER.length){const first=!S.issued;S.step=5;S.issued=S.issued||day();if(first)note('card','Card made');S.passed=[];S.wilds=[];pick();gifts();keep();all(true);focusQ();if(ui.gained.length)say(first?'Your card is ready.':'Card updated.');return}keep();desk(true);focusQ()}
+function gifts(){if(S.ans.teach.length)earn('teach');if(S.ans.hear.length)earn('ear')}
+function head(t){return`<div class="agent"><img src="${SESHAT}" alt=""><p><b>Seshat, at the desk</b><br><span class="soft">${t}</span></p></div>`}
+const A=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`;
+// the languages to offer: the original always, then any of the reader's own. With no card yet, go by the browser
+const prefs=()=>{const a=(S.ans.langs||[]).filter(l=>LANG[l]);return a.length?a:[...new Set([...(navigator.languages||[]).map(l=>l.slice(0,2)),'en'])].filter(l=>LANG[l])};
+const best=f=>{const p=prefs();return p.includes(f.lang)?f.lang:p.find(l=>f.ed[l])||f.lang};
+const named1=(f,l)=>f.ed[l]?.[0]||f.title;
+function langs(f,now){const mine=prefs().filter(l=>l!==f.lang&&f.ed[l]),rest=Object.keys(LANG).filter(l=>f.ed[l]&&l!==f.lang&&!mine.includes(l)),open=ui.more[f.n]||rest.includes(now),show=[f.lang,...mine,...(open?rest:[])];
+ return`<div class="langs" role="group" aria-label="Read ${esc(named1(f,best(f)))} in">${show.map(l=>`<a href="#read-${f.n}-${l}" ${l===now?'aria-current="true"':''}><bdi lang="${l}">${LANG[l]}</bdi>${l===f.lang?'<span>original</span>':''}</a>`).join('')}${rest.length&&!open?`<button class="link" data-more="${f.n}">${rest.length} more ${rest.length===1?'language':'languages'}</button>`:''}</div>`}
+function book(f,l,tag,act){const d=S.reads[f.n],t=d===day(),p=S.place[f.n],nm=named1(f,l),other=norm(nm)!==norm(f.title);
+ return`<${tag} lang="${f.ed[l]?l:f.lang}">${esc(nm)}</${tag}><p class="soft">${esc(f.author)} · ${f.year}${other?` · <span lang="${f.lang}">${esc(f.title)}</span>`:''}${MEANS[f.n]&&!f.ed.en?` · “${MEANS[f.n]}”`:''}</p><p>${esc(f.line)}</p>${p||d?`<p class="soft">Last read ${esc(when(p&&(!d||p.at>d)?p.at:d))}${p?` · <a href="#read-${f.n}-${p.l}">Keep reading</a>`:''}</p>`:''}${langs(f)}<div><button class="link" ${act}="${f.n}" data-l="${l}" id="${act==='data-read'?'dr':'fr'}-${f.n}" ${t?'disabled':''}>${t?'Stamped today':'I’ve read it'}</button></div>`}
+function pickHTML(f,k){return`<div><p class="k">${k}</p>${book(f,best(f),'b','data-read')}</div>`}
+function intro(){const a=S.ans,l=(a.langs||[]).map(x=>TONGUE[x]).filter(Boolean),b=FREE.find(x=>x.n===+Object.keys(S.reads).sort((x,y)=>S.reads[y]<S.reads[x]?-1:1)[0]);
+ return[`I’m ${a.name}, a reader at the Universal Library.`,l.length?`I read ${list(l)}.`:'',a.teach.length?`I could show someone a little about ${list(a.teach.map(t=>/^(A |[A-Z][a-z]+ly|Old|Local|Mending|Growing|Cooking|Music|Science|Computers|Reading)/.test(t.t)?t.t[0].toLowerCase()+t.t.slice(1):t.t),'or')}.`:'',b?`I last read ${named1(b,S.place[b.n]?.l||best(b))}.`:'','What about you?'].filter(Boolean).join(' ')}
+function desk(isNew){
+ const el=$('#ask'),k=ORDER[S.step],a=S.ans;card(isNew);
+ if(S.issued&&S.step>=5){if(!S.tonight||!S.wild)pick();
+  const t=FREE.find(x=>x.n===S.tonight)||FREE[0],w=FREE.find(x=>x.n===S.wild)||FREE[1];
+  el.innerHTML=head('A fixed script. No AI is running, and nothing leaves this page.')+`<h2 tabindex="-1">${esc(a.name)}, try one of these.</h2>${S.miss?'<p class="soft">My short list has nothing quite like that in your languages, so the first is a near miss.</p>':''}
+<label class="moodpick">In the mood for<select id="mood"><option value="any">a surprise</option>${Object.entries(MOOD).map(([v,t])=>`<option value="${v}" ${S.mood===v?'selected':''}>${t[0].toLowerCase()+t.slice(1)}</option>`).join('')}</select></label>
+<div class="picks">${pickHTML(t,S.mood==='any'?'For tonight':'In your mood')}${pickHTML(w,'Off your map')}</div>
+<div class="bar"><button class="solid" id="another">Two more</button><button id="png">Save my card</button><button id="intro">Copy an introduction</button></div><div class="foot"><button class="link" id="again">Change my answers</button><button class="link" id="backup">Save a backup</button><button class="link" id="restore">Restore one</button><button class="link" id="tear">Delete my card</button></div>
+${ui.tear?'<div class="rec"><p>This deletes the card, badges, record and lists from this browser. Nobody else has a copy to give back.</p><div class="bar"><button class="solid" id="tearyes">Delete it all</button><button id="tearno">Keep it</button></div></div>':''}${mem?'<p class="soft"><b>This browser is not saving.</b> Save a backup before you close the page.</p>':''}`;
+  $('#another').onclick=()=>{pick();keep();desk();$('#another').focus()};$('#png').onclick=savePNG;$('#backup').onclick=()=>save('ul-card-backup.json',JSON.stringify(S,null,1));
+  $('#restore').onclick=()=>$('#file').click();$('#mood').onchange=e=>{S.mood=e.target.value;S.passed=[];S.wilds=[];pick();keep();desk();$('#mood').focus()};
+  $('#intro').onclick=()=>show('An introduction',intro(),'Send it to a friend, a class or a reading group. Change anything you like.');
+  $('#again').onclick=()=>{S.step=0;keep();desk();focusQ()};$('#tear').onclick=()=>{ui.tear=true;desk();$('#tearno').focus()};
+  if(ui.tear){$('#tearno').onclick=()=>{ui.tear=false;desk();$('#tear').focus()};$('#tearyes').onclick=()=>{try{localStorage.removeItem(KEY)}catch{}S=fresh();ui.tear=false;visit();all();focusQ();toast('Card, badges, record and lists deleted from this browser.')}}
+  return}
+ const q=Q[k],has=v=>k==='teach'?a.teach.some(t=>t.t===v):(a[k]||[]).includes(v);let body='';
+ if(k==='name')body=`<form id="nf"><div class="opts"><input id="cardname" maxlength="40" autocomplete="nickname" aria-label="Name on the card" value="${esc(S.draft.who??a.name??'')}"><button class="solid">Write it down</button></div><p id="namebad" role="alert"></p></form>`;
+ else if(q.many){const extra=k==='teach'?a.teach.filter(t=>!TEACH.includes(t.t)).map(t=>[t.t,t.t]):[];
+  body=`<div class="opts">${[...q.o,...extra].map(([v,t])=>`<button data-v="${esc(v)}" aria-pressed="${has(v)}" ${LANG[v]?`lang="${v}"`:''}>${esc(t)}</button>`).join('')}</div>${q.own?'<form id="own" class="opts"><input id="owntext" maxlength="60" aria-label="Something else" placeholder="Something else you know"><button>Add</button></form>':''}<div class="opts"><button class="solid" id="next">${k==='hear'?'Make my card':'That’s all of them'}</button></div>`}
+ el.innerHTML=head(`Question ${S.step+1} of 5`)+`<h2 tabindex="-1">${esc(q.q)}</h2><p>${esc(S.resume?'Cards need a name now. A nickname is fine, and nothing else on yours has changed.':q.why)}</p>${body}<div class="foot"><span class="pips" aria-hidden="true">${ORDER.map((_,i)=>`<i class="${i<=S.step?'on':''}"></i>`).join('')}</span>${S.step?'<button class="link" id="back">Back</button>':''}${k==='name'?'':'<button class="link" id="skip">Skip this one</button>'}${S.issued&&a.name?'<button class="link" id="done">Keep my card as it is</button>':''}</div>`;
+ if(k==='name'){$('#cardname').oninput=e=>{S.draft.who=e.target.value;keep()};$('#nf').onsubmit=e=>{e.preventDefault();const v=$('#cardname').value.trim();if(!v){$('#namebad').textContent='Your card needs a name. A nickname will do.';$('#cardname').setAttribute('aria-invalid','true');$('#cardname').focus();return}delete S.draft.who;answer('name',v)}}
+ else if(q.many){el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=b.dataset.v,on=has(v);if(k==='teach')a.teach=on?a.teach.filter(t=>t.t!==v):[...a.teach,{t:v,how:'In person'}];else a[k]=on?a[k].filter(x=>x!==v):[...(a[k]||[]),v];b.setAttribute('aria-pressed',!on);keep();card()});$('#next').onclick=()=>answer(k,a[k]||[]);
+  if(q.own)$('#own').onsubmit=e=>{e.preventDefault();const v=$('#owntext').value.trim();if(v&&!has(v))a.teach.push({t:v,how:'In person'});keep();desk();$('#owntext').focus()}}
+ if(S.step)$('#back').onclick=()=>{S.step--;keep();desk();focusQ()};
+ if($('#skip'))$('#skip').onclick=()=>answer(k,[]);
+ if($('#done'))$('#done').onclick=()=>{S.step=5;keep();all();focusQ()}}
+const focusQ=()=>$('#ask h2')?.focus({preventScroll:true});
+$('#ask').addEventListener('click',e=>{const r=e.target.closest('[data-read]');if(r)readFree(+r.dataset.read,r.dataset.l)});
+
+/* ---------- reading ---------- */
+function readFree(n,l){const f=FREE.find(x=>x.n===n);l=S.place[n]?.l||l||best(f);if(S.reads[n]!==day()){note('read','Read '+named1(f,l));earn('first');if(f.m.includes('long'))earn('long');if(n===S.wild)earn('off');if(!S.tongues.includes(l))S.tongues.push(l);if(S.tongues.length>1)earn('two')}S.reads[n]=day();refresh();say('Stamped.')}
+
+/* ---------- services and borrowing ---------- */
+function services(){$('#uselist').innerHTML=Object.entries(USE).map(([k,[n,l,,to,now]])=>{const on=S.ans.use.includes(k);return`<li><div><h3><a href="${to}">${n}</a></h3><p>${l}</p></div><span class="soft">${now}</span><button data-u="${k}" id="u-${k}" aria-pressed="${on}" aria-label="${n}: ${on?'on my card':'add to my card'}">${on?'On my card':'Add to card'}</button></li>`}).join('')}
+$('#uselist').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;const k=b.dataset.u,u=S.ans.use;S.ans.use=u.includes(k)?u.filter(x=>x!==k):[...u,k];refresh('u-'+k)};
+const STATE={ask:'Asked on',seek:'Looking since',have:'Borrowed on',done:'Returned on'},site=(u,x)=>u+encodeURIComponent(`${x.t} ${x.a}`.trim());
+function asks(){$('#asks').innerHTML=S.asks.map(x=>`<li data-a="${x.id}"><h3>${esc(x.t)}</h3><p class="soft">${x.a?esc(x.a)+' · ':''}${STATE[x.s]} ${esc(when(x.at))}</p><div class="bar">${x.s==='ask'||x.s==='seek'?`${A(site('https://openlibrary.org/search?q=',x),'Open Library')}${A(site('https://search.worldcat.org/search?q=',x),'WorldCat')}<button class="link" data-q="note" id="an-${x.id}">Note for my library</button>${x.s==='ask'?`<button class="link" data-q="seek" id="as-${x.id}">Keep looking</button>`:''}<button class="link" data-q="have" id="ah-${x.id}">I have it now</button>`:x.s==='have'?`<button class="link" data-q="done" id="ad-${x.id}">I returned it</button>`:''}<button class="link" data-q="drop" id="ax-${x.id}" aria-label="Remove ${esc(x.t)}">Remove</button></div></li>`).join('')||'<li class="soft">Nothing asked for yet.</li>'}
+$('#asktitle').value=S.draft.at||'';$('#askauthor').value=S.draft.aa||'';$('#asktitle').oninput=e=>{S.draft.at=e.target.value;keep()};$('#askauthor').oninput=e=>{S.draft.aa=e.target.value;keep()};
+$('#askform').onsubmit=e=>{e.preventDefault();const t=$('#asktitle').value.trim(),a=$('#askauthor').value.trim();if(!t){$('#asktitle').focus();return}S.asks.unshift({id:rnd(6),t,a,at:day(),s:'ask'});note('loan','Asked for '+t);earn('ask');$('#asktitle').value=$('#askauthor').value='';delete S.draft.at;delete S.draft.aa;refresh('asktitle');say('On your list. Nothing was sent.')};
+$('#asks').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const q=b.dataset.q,x=S.asks.find(y=>y.id===b.closest('li').dataset.a);
+ if(q==='note')return show('A note for your library',`Hello. I would like to borrow this book:\n\n${x.t}${x.a?'\n'+x.a:''}\n\nIf you do not have it, could you ask another library for it through interlibrary loan?\n\nMy card number with you:\nThank you${S.ans.name?',\n'+S.ans.name:'.'}`,'Add your local card number, then send it or hand it over.');
+ if(q==='drop'){mark();S.asks=S.asks.filter(y=>y!==x);refresh('asktitle');return toast('Removed from your list.',true)}
+ x.s=q;x.at=day();note('loan',{seek:'Looking for ',have:'Borrowed ',done:'Returned '}[q]+x.t);if(q==='seek'){earn('seek');if(!S.ans.hear.includes('want'))S.ans.hear.push('want')}
+ refresh({seek:'ah-',have:'ad-',done:'ax-'}[q]+x.id);say({seek:'We would keep looking. It waits on your card for now.',have:'Enjoy it.',done:'Thank you for bringing it back.'}[q])};
+
+/* ---------- badges and record ---------- */
+function badges(){$('#badgelist').innerHTML=Object.entries(BADGE).map(([k,[n,how,to]])=>{const on=S.badges[k];return`<li class="${on?(k===fresher?'new':''):'off'}">${medalSVG(k,on)}<b>${n}</b>${on?`<span class="soft">${esc(when(on))}</span>`:to?`<a href="${to}">${how}</a>`:how}</li>`}).join('');fresher=''}
+const KINK={read:'green',badge:'red',teach:'green',box:'red',loan:'ink'};
+function record(){const L=S.log.map((l,i)=>[l,i]).sort((a,b)=>a[0].at===b[0].at?a[1]-b[1]:a[0].at<b[0].at?1:-1).map(x=>x[0]),n=k=>S.log.filter(l=>l.k===k).length,cut=!ui.lines&&L.length>9;
+ const c=[[n('read'),'read'],[S.log.filter(l=>l.text.startsWith('Borrowed ')&&l.k==='loan').length,'borrowed'],[S.box.items.length,'packed'],[S.visits.length,S.visits.length===1?'day here':'days here']];
+ $('#counts').innerHTML=c.map(([v,t])=>`<span><b>${v}</b> ${t}</span>`).join('');
+ $('#lines').innerHTML=(cut?L.slice(0,9):L).map(l=>`<li><time datetime="${l.at}"><span style="color:${INK[KINK[l.k]||'ink']};transform:rotate(${(l.id.charCodeAt(0)%5-2)*.9}deg)">${esc(stampD(l.at))}</span></time><span>${esc(l.text)}</span><button data-x="${l.id}" aria-label="Cross out: ${esc(l.text)}">×</button></li>`).join('')+'<li class="blank"><time></time><span></span></li>'.repeat(Math.max(0,5-L.length));
+ const m=$('#alllines');m.hidden=L.length<10;m.textContent=cut?`Show all ${L.length} lines`:'Show fewer'}
+$('#alllines').onclick=()=>{ui.lines=!ui.lines;record()};
+$('#lines').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;mark();S.log=S.log.filter(l=>l.id!==b.dataset.x);keep();record();$('#minetext').focus({preventScroll:true});toast('Crossed out.',true)});
+$('#minetext').value=S.draft.mine||'';$('#minetext').oninput=e=>{S.draft.mine=e.target.value;keep()};
+$('#mineform').onsubmit=e=>{e.preventDefault();const v=$('#minetext').value.trim();if(!v)return;note('own',v);earn('hand');$('#minetext').value='';delete S.draft.mine;refresh('minetext');say('Stamped.')};
+function visit(){const t=day();if(!S.visits.includes(t))S.visits.push(t);if(S.visits.length>=3)earn('back')}
+
+/* ---------- pass it on ---------- */
+function pass(){const a=S.ans;
+ $('#teachlist').innerHTML=a.teach.map((t,i)=>`<li><span>${esc(t.t)}</span><select data-how="${i}" id="how-${i}" aria-label="How you would show ${esc(t.t)}">${['In person','Online','By writing it down'].map(h=>`<option ${h===t.how?'selected':''}>${h}</option>`).join('')}</select><button data-un="${i}" id="un-${i}" aria-label="Remove ${esc(t.t)}">Remove</button></li>`).join('')||'<li class="soft">Nothing yet. Pick one below, however small.</li>';
+ $('#teachmore').innerHTML=TEACH.filter(t=>!a.teach.some(x=>x.t===t)).map(t=>`<button data-t="${esc(t)}">${esc(t)}</button>`).join('');
+ $('#hearlist').innerHTML=Object.entries(HEAR).map(([k,t])=>`<label class="tick"><input type="checkbox" id="h-${k}" data-h="${k}" ${a.hear.includes(k)?'checked':''}>${esc(t)}</label>`).join('');$('#often').value=a.often||'visit'}
+function addTeach(v){v=v.trim();if(!v||S.ans.teach.some(t=>norm(t.t)===norm(v)))return;S.ans.teach.push({t:v,how:'In person'});note('teach','Could show someone: '+v);earn('teach');refresh('how-'+(S.ans.teach.length-1));say('Added to your card.')}
+$('#teachmore').onclick=e=>{const b=e.target.closest('[data-t]');if(b)addTeach(b.dataset.t)};
+$('#teachform').onsubmit=e=>{e.preventDefault();addTeach($('#teachtext').value);$('#teachtext').value=''};
+$('#teachlist').onclick=e=>{const b=e.target.closest('[data-un]');if(b){S.ans.teach.splice(+b.dataset.un,1);refresh('teachtext')}};
+$('#teachlist').onchange=e=>{if(e.target.dataset.how){S.ans.teach[+e.target.dataset.how].how=e.target.value;keep()}};
+$('#hearlist').onchange=e=>{const k=e.target.dataset.h;S.ans.hear=e.target.checked?[...S.ans.hear,k]:S.ans.hear.filter(x=>x!==k);if(e.target.checked)earn('ear');refresh('h-'+k);if(ui.gained.length)say('Noted.')};
+$('#often').onchange=e=>{S.ans.often=e.target.value;keep()};
+
+/* ---------- the box ---------- */
+// 1.6 lb a book is HathiTrust's average; 24 books and a 1.5 lb carton come to about 40 lb, which one person can lift. Postage: USPS Notice 123, Media Mail retail, 4 October 2026.
+const LB=1.625,FULL=24,MAIL=[4.39,5.13,5.86,6.60,7.34,8.08,8.81,9.55,10.29,11.02,11.76,12.50,13.23,13.97,14.71,15.44,16.18,16.92,17.65,18.39,19.13,19.86,20.60,21.34,22.07,22.81,23.55,24.29,25.02,25.76,26.50,27.23,27.97,28.71,29.44,30.18,30.92,31.65,32.39,33.13,33.86];
+const post=n=>MAIL[Math.min(40,Math.ceil(n*LB+(n>1?1.5:.2))-1)],usd=x=>'$'+x.toFixed(2);
+function box(){const bs=S.box.items,n=bs.length,full=Math.floor(n/FULL),here=n-full*FULL||(n?FULL:0),C=['#10213a','#a93621','#14665e','#7a5b2e','#3d4f6b'];let x=0;
+ const spines=Array.from({length:FULL},(_,i)=>{const b=bs.slice(n-here)[i],h=b?norm(b.t||'x').split('').reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7):0,H=b?92+h%38:0,X=58+i*19;
+  return b?`<g transform="translate(${X} ${196-H})"><rect width="17" height="${H+40}" fill="${C[h%5]}" stroke="#fffdf7" stroke-width=".8"/><path d="M2 12H15M2 16H15M2 ${H-18}H15" stroke="#f1e3b8" stroke-width="1.2"/></g>`:`<path d="M${X+8.5} 120V196" stroke="#10213a" stroke-width=".8" stroke-dasharray="2 6" opacity=".55"/>`}).join('');
+ $('#boxpic').innerHTML=`<svg viewBox="0 0 570 330" role="img" aria-label="A scanning box holding ${here} of about ${FULL} books"><path d="M50 150L22 96 40 92 62 138ZM520 150L548 96 530 92 508 138Z" fill="#cdb98d" stroke="#10213a"/><path d="M50 150H520V196H50Z" fill="#b9a374" stroke="#10213a"/>${spines}<path d="M40 186H530L518 310H52Z" fill="#dcc99d" stroke="#10213a" stroke-width="1.5"/>${Array.from({length:13},(_,i)=>`<path d="M${46+i*.9} ${196+i*9}H${524-i*.9}" stroke="#10213a" stroke-width=".35" opacity=".5"/>`).join('')}<rect x="186" y="214" width="198" height="72" fill="#fffdf7" stroke="#10213a"/><text x="285" y="244" text-anchor="middle" font-family="'Courier New',monospace" font-weight="bold" font-size="22" fill="#10213a">${esc(S.box.no)}</text><text x="285" y="268" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#a93621">${n?`${here} of about ${FULL} books`:'Empty'}</text></svg>${full?`<p class="soft">${full} full ${full===1?'box':'boxes'}${here<FULL?', and one on the go':''}.</p>`:''}`;
+ const per=k=>post(k)/k,w=v=>Math.max(3,v/5.13*100),bar=(l,k,c)=>`<li class="${c}"><span>${l}</span><i style="width:${w(per(k)).toFixed(1)}%"></i><b>${usd(per(k))}</b></li>`;
+ $('#boxside').innerHTML=`<h3>${n?`${n} ${n===1?'book':'books'}, about ${Math.round(n*LB)} pounds`:'Nothing packed yet'}</h3><p class="soft" style="margin-bottom:0">Postage for each book</p><ul class="cost">${bar('One book alone',1,'')}${n>1&&here<FULL?bar(`This box, ${here}`,here,'yours'):''}${bar(`A box of ${FULL}`,FULL,'full')}</ul><p class="soft">US Media Mail at the counter, price list of 4 October 2026. Weights are averages, with a pound and a half for the box. About 40 such boxes fill a pallet, some 960 books, which goes by freight.</p>
+<fieldset style="border:0;padding:0;margin:8px 0"><legend>After scanning</legend><label class="tick" style="border:0"><input type="radio" name="after" id="after-keep" value="" ${S.box.back?'':'checked'}>The library may keep them</label><label class="tick" style="border:0"><input type="radio" name="after" id="after-back" value="1" ${S.box.back?'checked':''}>Send them back. The postage doubles</label></fieldset>
+<div class="bar"><button class="solid" id="packlist" ${n?'':'disabled'}>Packing list</button>${n?'<button id="empty">Empty the box</button>':''}</div>${n?`<ol class="inbox">${bs.map((b,i)=>`<li>${esc(b.t)} <button class="link" data-out="${i}" aria-label="Take ${esc(b.t)} out of the box">Take out</button></li>`).join('')}</ol>`:''}<p><b>Please don’t post anything yet.</b> UL has not opened a receiving address.</p>`;
+ $('#boxside').querySelectorAll('[name=after]').forEach(r=>r.onchange=()=>{S.box.back=!!r.value;keep()});
+ $('#packlist').onclick=()=>save(`packing-list-${S.box.no}.csv`,packing());
+ if(n)$('#empty').onclick=()=>{mark();S.box.items=[];refresh('boxtitles');toast('Box emptied.',true)};
+ $('#boxside').querySelectorAll('[data-out]').forEach(x=>x.onclick=()=>{S.box.items.splice(+x.dataset.out,1);refresh(S.box.items.length?'empty':'boxtitles');toast('Out of the box.')})}
+const cell=s=>{s=String(s??'');return'"'+(/^[=+@-]/.test(s)?"'":'')+s.replaceAll('"','""')+'"'},csv=r=>r.map(x=>x.map(cell).join(',')).join('\r\n');
+const packing=()=>csv([['Box','Line','Title','Author','Year','After scanning','Contributed by'],...S.box.items.map((b,i)=>[S.box.no+(i>=FULL?'/'+(Math.floor(i/FULL)+1):''),i%FULL+1,b.t,b.a,b.y,S.box.back?'send back':'library may keep',S.ans.name||''])]);
+
+/* ---------- adding, importing, exporting ---------- */
+const num=s=>{const m=/-?\d{3,4}/.exec(s||'');return m?+m[0]:null};
+function pack(L){const add=[];for(const[t,a='',y='']of L){const b={t:String(t||'').trim().slice(0,300),a:String(a).trim().slice(0,300),y:num(y)??''};if(b.t&&![...S.box.items,...add].some(x=>norm(x.t)===norm(b.t)&&norm(x.a)===norm(b.a)))add.push(b)}
+ const n=add.length;S.box.items.push(...add);if(n){note('box',n===1?'Packed '+add[0].t:`Packed ${n} books`);if(S.box.items.length>=FULL)earn('box')}refresh();say(n?`${n} in the box.`:'Nothing added. Type a title first, or it is already in.');return n}
+$('#boxtitles').value=S.draft.box||'';$('#boxtitles').oninput=e=>{S.draft.box=e.target.value;keep()};
+$('#boxform').onsubmit=e=>{e.preventDefault();if(pack($('#boxtitles').value.split('\n').map(l=>l.split('|')))){$('#boxtitles').value='';delete S.draft.box;keep()}};$('#boxfile').onclick=()=>$('#file').click();
+function oldshelf(){const n=S.shelf.length;$('#oldshelf').innerHTML=n?`<p><b>Your shelf from the first version of this page is safe.</b> It held ${n} ${n===1?'book':'books'}, with your notes. Save ${n===1?'it':'them'} as a file to keep.</p><button id="csv">Save my shelf (CSV)</button>`:'';if(n)$('#csv').onclick=()=>save('my-shelf.csv',csv([['Title','Author','Year','Shelf','Kept','Note'],...S.shelf.map(b=>[b.t,b.a,b.y,b.s,b.k,b.o])]))}
+function parseCSV(s){const out=[];let r=[''],q=false;for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c==='"'){if(s[i+1]==='"'){r[r.length-1]+='"';i++}else q=false}else r[r.length-1]+=c}else if(c==='"')q=true;else if(c===',')r.push('');else if(c==='\n'){out.push(r);r=['']}else if(c!=='\r')r[r.length-1]+=c}if(r.join(''))out.push(r);return out.map(r=>r.map(c=>c.replace(/^'(?=[=+@-])/,'')))}
+$('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;const t=await f.text();e.target.value='';
+ if(/^\s*\{/.test(t)){let b=null;try{b=bring(JSON.parse(t))}catch{}if(!b)return toast('That file is not a backup from this page.');mark();S=b;all();toast('Backup restored.',true);return}
+ const r=parseCSV(t.replace(/^\ufeff/,''));if((r[0]?.[0]||'').toLowerCase()==='title')r.shift();pack(r)};
+const mark=()=>{undo=JSON.stringify(S)};
+let dl=null;try{window.claude?.use?.('downloads').then(d=>{dl=d},()=>{})}catch{}
+async function save(filename,data){
+ if(dl){try{await dl.save({filename,data});toast('Saved.')}catch(e){if(e?.code!=='declined')show(filename,data)}return}
+ if(window.claude?.use||window.self!==window.top)return show(filename,data);
+ const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:'text/plain;charset=utf-8'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);toast('Saved to your downloads.')}
+function show(name,data,why){const d=$('#dlg'),img=data instanceof Blob;d.innerHTML=`<button id="shut">Close</button><h3 style="margin:12px 0">${esc(name)}</h3><p>${why?esc(why):img?'This view cannot save files. Press and hold the picture, or right-click it, to keep it.':'This view cannot save files. Copy the text and keep it in a file with this name.'}</p>${img?`<img alt="Your preview library card" src="${URL.createObjectURL(data)}">`:why?'<textarea id="dtext" rows="8" aria-label="Text to copy"></textarea><div class="bar" style="margin-top:10px"><button class="solid" id="cp">Copy</button></div>':'<pre tabindex="0"></pre><button class="solid" id="cp">Copy</button>'}`;if(!img){const x=d.querySelector('pre,textarea');why?x.value=data:x.textContent=data;$('#cp').onclick=()=>copy(why?x.value:data,name)}$('#shut').onclick=()=>d.close();d.showModal()}
+async function copy(t,from){try{await navigator.clipboard.writeText(t);$('#dlg').open&&$('#dlg').close();if(from==='An introduction'){earn('hello');refresh()}say('Copied.')}catch{$('#dlg').open&&$('#dlg').close();toast('Copying is blocked here. Select the text instead.')}}
+function savePNG(){const i=new Image;i.onload=()=>{const c=document.createElement('canvas');c.width=1280;c.height=808;c.getContext('2d').drawImage(i,0,0,1280,808);c.toBlob(b=>b?save('ul-library-card.png',b):toast('This browser could not draw the picture.'),'image/png')};i.onerror=()=>toast('This browser could not draw the picture.');i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(cardSVG().replace('<svg ','<svg width="1280" height="808" '))}
+let tt;function toast(m,can,k){const el=$('#toast');el.innerHTML=(k?medalSVG(k,1):'')+'<span></span>'+(can?'<button id="undo">Undo</button>':'');el.querySelector('span').textContent=m;el.hidden=false;if(can)$('#undo').onclick=()=>{S=JSON.parse(undo);el.hidden=true;all()};clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,can?9000:k?6000:3600)}
+
+/* ---------- free shelf ---------- */
+// first view mixes the languages: one from each, then the next from each
+const MIX=[];for(let i=0;MIX.length<FREE.length;i++)for(const l in LANG){const f=FREE.filter(x=>x.lang===l)[i];if(f)MIX.push(f)}
+$('#morefree').onclick=()=>{ui.every=true;free();$('#freelist article:nth-child(13) a')?.focus()};
+function free(){const p=(id,o,cur,key)=>{$(id).innerHTML=[['','All'],...Object.entries(o)].map(([v,t])=>`<button data-v="${v}" aria-pressed="${cur===v}" ${LANG[v]?`lang="${v}"`:''}>${esc(t)}</button>`).join('');$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{ui[key]=b.dataset.v;free();$(`${id} [data-v="${b.dataset.v}"]`).focus()})};
+ p('#lang',LANG,ui.lang,'lang');p('#moods',MOOD,ui.mood,'mood');
+ const l=MIX.filter(f=>(!ui.lang||f.ed[ui.lang])&&(!ui.mood||f.m.includes(ui.mood))),cut=!ui.every&&l.length>12;$('#morefree').hidden=!cut;$('#morefree').textContent=`Show all ${l.length}`;$('#freen').textContent=l.length?`${l.length} ${l.length===1?'book':'books'}${cut?', 12 shown':''}`:'None on this short list. Try another mood.';
+ $('#freelist').innerHTML=(cut?l.slice(0,12):l).map(f=>`<article>${book(f,ui.lang||best(f),'h3','data-r')}</article>`).join('')}
+{const n=FREE.length,many=FREE.filter(f=>Object.keys(f.ed).length>1).length,ls=new Set(FREE.flatMap(f=>Object.keys(f.ed))).size;$('#nbooks').textContent=`${n} books to read on this page, in ${ls} languages. ${many} of them come in more than one, and the original is always there.`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-more]');if(!b)return;const n=+b.dataset.more,box=b.closest('article,.picks>div,#reader');ui.more[n]=true;const f=FREE.find(x=>x.n===n),d=document.createElement('div'),now=ui.at?.n===n?ui.at.l:'';d.innerHTML=langs(f,now);const k=b.parentNode.children.length-1;b.parentNode.replaceWith(d.firstChild);box.querySelectorAll('.langs a')[k]?.focus()});
+$('#freelist').onclick=e=>{const r=e.target.closest('[data-r]');if(r)readFree(+r.dataset.r,r.dataset.l)};
+
+/* ---------- the reader ---------- */
+const PAGE=document.title,chars=(b,a=0,z=b.length)=>{let n=0;for(let i=a;i<z;i++)n+=b[i].length;return n};
+async function load(n,l){const k=n+'-'+l;if(ui.books[k])return ui.books[k];const r=await fetch('texts/'+k+'.json');if(!r.ok)throw new Error(r.status);const b=await r.json();const held=Object.keys(ui.books);if(held.length>2)delete ui.books[held[0]];
+ b.len=b.c.map(x=>chars(x[1]));b.all=b.len.slice(b.s).reduce((a,x)=>a+x,0);return ui.books[k]=b}
+// where you are, in a form that another translation can use: chapters after the start, and the share of the whole work
+function spot(f,l,b,c,p){const part=f.ed[l][4]||1,before=b.len.slice(b.s,c).reduce((a,x)=>a+x,0)+chars(b.c[c][1],0,p);return{l,c,p,k:b.n[c][0],r:c-b.s,m:b.c.length-b.s,q:p/b.c[c][1].length,f:c<b.s?0:before/b.all*part,at:day()}}
+function find(f,l,b,w){if(!w)return[b.s,0];if(w.l===l)return[Math.min(w.c,b.c.length-1),w.p];const a=f.ed[w.l],z=f.ed[l];if(w.r<0||[a?.[5],z[5]].some(k=>['some','other','first'].includes(k)))return[b.s,0];
+ // same number of chapters: same chapter. Otherwise go by the share of the book read, then to the nearest chapter with the same number
+ const part=z[4]||1,at=c=>[c,Math.floor(w.q*b.c[c][1].length)];if(w.f>=part)return[b.s,0];
+ let left=w.f/part*b.all,c=b.s,p=0;while(c<b.c.length-1&&left>=b.len[c])left-=b.len[c++];for(;p<b.c[c][1].length-1&&left>=b.c[c][1][p].length;p++)left-=b.c[c][1][p].length;
+ if(w.k)for(let d=0;d<15;d++)for(const i of[c-d,c+d])if(i>=b.s&&i<b.c.length&&b.n[i][0]<=w.k&&w.k<=b.n[i][1])return at(i);
+ return w.m===b.c.length-b.s&&(a?.[4]||1)===part?at(b.s+w.r):[c,p]}
+const label=(b,c)=>b.c[c][0]||(b.c.length===1?'The whole text':c<b.s?'Before the story':'Part '+(c-b.s+1));
+const NOTE={some:'This translation is a selection, so switching languages starts from the top.',other:'The translations follow Tagore’s own English book, which holds a different set of songs. Switching languages starts from the top.',first:'This follows the shorter first version of 1835, so switching languages starts from the top.',short:'This version is shortened.'};
+async function open(n,l){const f=FREE.find(x=>x.n===n),R=$('#reader');if(!f)return shut();if(!f.ed[l])l=f.lang;
+ if(!ui.at){ui.y=scrollY;ui.came=ui.ran}const was=ui.at;ui.at={n,l};$('main').hidden=true;R.hidden=false;const[t,tr,,,part,nt,by]=f.ed[l];document.title=t+' · '+PAGE;
+ const top=`<a href="#free" id="leave" style="display:inline-block;padding:10px 0">Back to your card</a><h1 tabindex="-1" lang="${l}">${esc(t)}</h1><p class="soft">${esc(f.author)} · ${f.year}${tr?` · ${esc(tr)}`:''}</p>${langs(f,l)}${part?`<p class="soft">This translation covers ${part<.5?'the first third':'the first two thirds'} of the work.</p>`:''}${NOTE[nt]?`<p class="soft">${NOTE[nt]}</p>`:''}`;
+ R.innerHTML=top+'<p role="status">Fetching the book.</p>';if(!was){scrollTo(0,0)}R.querySelector('h1').focus({preventScroll:true});let b;
+ try{b=await load(n,l)}catch{if(ui.at?.n===n&&ui.at.l===l){R.querySelector('[role=status]').innerHTML='The book did not load. Check your connection. <button id="retry">Try again</button>';$('#retry').onclick=()=>open(n,l)}return}
+ if(ui.at?.n!==n||ui.at.l!==l)return;
+ R.innerHTML=top+`<div class="turn"><button id="prev" aria-label="Previous chapter">‹</button><select id="chap" aria-label="Chapter">${b.c.map((_,i)=>`<option value="${i}">${esc(label(b,i).slice(0,110))}</option>`).join('')}</select><button id="next1" aria-label="Next chapter">›</button></div><div id="text" lang="${l}"></div><div class="ends"><div class="bar"><button class="solid" id="on"></button><button id="readit"></button></div><p class="soft">Contributed by the volunteers of ${by||'Project Gutenberg'}.</p></div>`;
+ const go=(c,p,quiet)=>{ui.at.c=c;const[h,x]=b.c[c];$('#text').innerHTML=(h&&b.c.length>1?`<h2 tabindex="-1">${esc(h)}</h2>`:'')+x.map((t,i)=>{const k=t.slice(0,2);return k==='v:'||k==='w:'?`<p class="v${k==='w:'?' w':''}" data-p="${i}">${t.slice(2).replaceAll('\n','<br>')}</p>`:k==='h:'?`<h3 data-p="${i}">${t.slice(2)}</h3>`:`<p data-p="${i}">${t}</p>`}).join('');
+  $('#chap').value=c;const last=c===b.c.length-1;$('#prev').disabled=!c;$('#next1').disabled=last;$('#on').hidden=last;if(!last)$('#on').textContent='Next: '+label(b,c+1).slice(0,70);stampBtn(last);
+  S.place[n]=spot(f,l,b,c,p);keep();const el=p?$(`#text [data-p="${p}"]`):quiet?null:$('.turn');el?.scrollIntoView({block:'start',behavior:'instant'})};
+ const stampBtn=last=>{const t=S.reads[n]===day(),r=$('#readit');r.className=last?'go':'link';r.textContent=t?'Stamped today':'I’ve read it';r.disabled=t;r.onclick=()=>{readFree(n,l);stampBtn(last)}};
+ const[c,p]=find(f,l,b,S.place[n]);go(c,p,true);ui.turn=go;ui.b=b;
+ $('#chap').onchange=e=>go(+e.target.value,0);$('#prev').onclick=()=>go(ui.at.c-1,0);$('#next1').onclick=()=>go(ui.at.c+1,0);$('#on').onclick=()=>{go(ui.at.c+1,0);($('#text h2')||$('#text')).focus?.({preventScroll:true})};
+ $('#leave').onclick=e=>{if(ui.came){e.preventDefault();history.back()}}}
+function shut(){if(!ui.at)return;ui.at=null;$('#reader').hidden=true;$('#reader').innerHTML='';$('main').hidden=false;document.title=PAGE;refresh();const h=location.hash,t=h.length>1&&document.getElementById(h.slice(1));ui.came&&!ui.jump?scrollTo({top:ui.y,behavior:'instant'}):t&&t.scrollIntoView();ui.jump=false}
+function route(){const m=/^#read-(\d+)-([a-z]{2})$/.exec(location.hash);if(m)open(+m[1],m[2]);else shut();ui.ran=true}
+addEventListener('hashchange',route);
+// switching language replaces the address instead of adding to it, so one Back always leaves the book
+$('#reader').addEventListener('click',e=>{const a=e.target.closest('.langs a');if(a){e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));route();return}});
+document.querySelector('header nav').addEventListener('click',()=>{ui.jump=true});
+let st;addEventListener('scroll',()=>{if(!ui.at||ui.at.c==null)return;clearTimeout(st);st=setTimeout(()=>{if(!ui.at||!ui.b)return;const f=FREE.find(x=>x.n===ui.at.n),el=[...document.querySelectorAll('#text [data-p]')].find(x=>x.getBoundingClientRect().bottom>60);if(el){S.place[f.n]=spot(f,ui.at.l,ui.b,ui.at.c,+el.dataset.p);keep()}},250)},{passive:true});
+
+/* ---------- the icon ---------- */
+// a library card with a twelve-petal seal in ink, red and green. Each petal is one badge, and fills in when the badge is earned
+function iconSVG(){const r0=5,r1=17.5,w=3.9,y=r0+(r1-r0)*.25,z=r1-2.2;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="2" y="10" width="60" height="44" rx="5" fill="#fffdf7" stroke="#10213a" stroke-width="2.4"/><path d="M8 19H23M8 26H21M8 33H20M8 45H23" stroke="#10213a" stroke-width="2"/><g transform="translate(40.5 32)">${Object.entries(BADGE).map(([k,b],i)=>`<path transform="rotate(${i*30})" d="M0 ${-r0}C${w} ${-y} ${w} ${-z} 0 ${-r1}C${-w} ${-z} ${-w} ${-y} 0 ${-r0}Z" fill="${INK[b[3]]}" fill-opacity="${S.badges[k]?1:.26}" stroke="${INK[b[3]]}" stroke-width="1.1"/>`).join('')}<circle r="4.4" fill="#fffdf7" stroke="#10213a" stroke-width="1.3"/></g></svg>`}
+function icon(){const s=iconSVG(),n=Object.keys(S.badges).length,u='data:image/svg+xml,'+encodeURIComponent(s);$('#icon').innerHTML=s.replace('<svg ',`<svg role="img" aria-label="Your library card icon, ${n} of 12 petals filled" `);$('#fav').href=u;
+ try{n?localStorage.setItem('ul.card.icon',u):localStorage.removeItem('ul.card.icon')}catch{}}
+
+function views(){icon();services();asks();badges();record();pass();box();oldshelf();free()}
+function refresh(focus){const act=focus||document.activeElement?.id;if(ui.gained.length)fresher=ui.gained[ui.gained.length-1];keep();S.issued&&S.step>=5?desk():card();views();if(act&&document.activeElement?.id!==act)document.getElementById(act)?.focus({preventScroll:true})}
+function all(isNew){keep();desk(isNew);views()}
+visit();all();if(ui.gained.length)say('Welcome back.');route();
+}
+</script>
+</body>
+</html>

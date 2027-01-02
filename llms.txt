@@ -7,6 +7,7 @@ Public reading room. No sign-in needed for discovery. Read-only entry points:
 - [Chives](changes.json): rows, sources and update time. Check source status and cite original records. Missing results do not prove absence. Dated public snapshot; not a live stream.
 - [Subscribe](chives.atom): recent releases
 - [FOIA Me](foia/index.html): draft a public records request for a closed article. Research, not legal advice; nothing is sent
+- [Library card](library-card/index.html): make a card with a nickname, borrow, collect badges, and read 38 books on the page in the original language or in translation.
 - [Organizational introduction](organization.html): plans versus working services
 
 Ask before uploading images, submitting ideas, contacting people or saving preferences. Never infer misconduct from a citation. Private member tasks are outside this index.
